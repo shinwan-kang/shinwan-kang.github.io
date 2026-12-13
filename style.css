@@ -1,0 +1,124 @@
+/* ===== 색과 크기를 한곳에서 관리 (여기만 바꾸면 전체가 바뀜) ===== */
+:root {
+  --bg: #f2f6f1;          /* 배경: 아주 연한 초록빛 회색 */
+  --panel: #ffffff;       /* 카드 배경 */
+  --line: #d3ddd1;        /* 테두리 */
+  --text: #1c2b22;        /* 본문 글자: 초록빛이 도는 짙은 색 */
+  --muted: #4a5b50;       /* 보조 글자 (예전보다 진하게 해서 잘 보이게) */
+  --accent: #2e7d57;      /* 강조색: 눈이 편한 숲 초록 */
+  --accent-dark: #1f5c3f; /* 강조색 진하게 */
+  --accent-soft: #e1efe5; /* 강조색 연한 배경 */
+  --warn: #9a5b13;        /* 공격자, 주의 표시: 갈색빛 주황 */
+  --warn-soft: #fbefdc;
+  --top-gap: 16px;        /* 목차로 이동했을 때 위쪽 여백 */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }                 /* 메뉴를 누르면 부드럽게 이동 */
+body {
+  background: var(--bg); color: var(--text);
+  font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.75; font-size: 16px;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }   /* 본문 폭 */
+a { color: var(--accent); }
+p { color: var(--muted); }
+code { background: var(--accent-soft); color: var(--accent-dark); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+/* ===== 왼쪽 사이드바 (넓은 화면) ===== */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  position: sticky; top: 0; align-self: flex-start;   /* 스크롤해도 왼쪽에 붙어 있음 */
+  width: 250px; height: 100vh; flex-shrink: 0;
+  background: var(--panel); border-right: 2px solid var(--accent);
+  padding: 28px 18px; overflow-y: auto;
+}
+.brand { display: block; font-weight: 800; color: var(--accent-dark); text-decoration: none; font-size: 20px; }
+.brand-sub { display: block; font-size: 13px; color: var(--muted); margin: 2px 0 24px; }
+.sidebar ul { list-style: none; }
+.sidebar > nav > ul > li { margin-bottom: 4px; }
+.sidebar a.page { display: block; padding: 8px 12px; border-radius: 8px;
+                  color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; }
+.sidebar a.page:hover { background: var(--accent-soft); }
+.sidebar a.page.here { background: var(--accent); color: #fff; }   /* 지금 보고 있는 페이지 */
+.sidebar .toc { margin: 4px 0 10px 14px; border-left: 2px solid var(--line); }
+.sidebar .toc a { display: block; padding: 4px 12px; font-size: 14px; color: var(--muted); text-decoration: none; }
+.sidebar .toc a:hover { color: var(--accent-dark); }
+.content { flex: 1; min-width: 0; }
+
+/* ===== 좁은 화면 (휴대폰): 사이드바가 위쪽 가로 메뉴로 바뀜 ===== */
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .sidebar { width: auto; height: auto; position: sticky; top: 0; z-index: 10;
+             border-right: none; border-bottom: 2px solid var(--accent); padding: 10px 16px; }
+  .brand { font-size: 16px; }
+  .brand-sub, .sidebar .toc { display: none; }           /* 좁을 때는 세부 목차 숨김 */
+  .sidebar > nav > ul { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; }   /* 옆으로 밀어서 보기 */
+  .sidebar > nav > ul > li { margin: 0; flex-shrink: 0; }
+  .sidebar a.page { padding: 6px 12px; font-size: 14px; white-space: nowrap; }
+}
+
+/* ===== 섹션 공통 ===== */
+section { padding: 64px 0; scroll-margin-top: var(--top-gap); }   /* 메뉴에 제목이 가려지지 않게 */
+section + section { border-top: 1px solid var(--line); }
+h1 { font-size: 44px; line-height: 1.25; color: var(--text); }
+h2 { font-size: 26px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+h2 .num { background: var(--accent); color: #fff; font-size: 15px; border-radius: 8px; padding: 2px 10px; }
+.sub { margin-bottom: 28px; }
+h3 { font-size: 18px; margin-bottom: 6px; color: var(--text); }
+
+/* ===== 첫 화면 ===== */
+.hero { padding: 80px 0 72px; }
+.hero-box { background: var(--panel); border: 1px solid var(--line); border-left: 8px solid var(--accent);
+            border-radius: 14px; padding: 40px; }
+.tag { display: inline-block; font-size: 14px; font-weight: 700; color: var(--accent-dark);
+       background: var(--accent-soft); border-radius: 999px; padding: 4px 14px; margin-bottom: 18px; }
+.lead { font-size: 22px; font-weight: 600; color: var(--accent-dark); margin: 18px 0 8px; }
+
+/* ===== 카드 ===== */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent);
+        border-radius: 12px; padding: 22px; }
+.card.warn { border-top-color: var(--warn); }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 8px; margin-bottom: 8px; }
+.badge.done { background: var(--accent-soft); color: var(--accent-dark); }
+.badge.plan { background: #eceeed; color: #57615b; }
+.badge.weak { background: var(--warn-soft); color: var(--warn); }
+.more { display: inline-block; margin-top: 14px; font-weight: 700; text-decoration: none; }
+.more::after { content: " →"; }
+
+/* ===== 로드맵 ===== */
+.steps { list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 22px; }
+.steps li { display: flex; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.steps li:last-child { border-bottom: none; }
+.week { min-width: 84px; font-weight: 700; color: var(--accent-dark); font-size: 14px; }
+.steps .badge { margin: 0 0 0 auto; white-space: nowrap; }
+
+/* ===== 공격 시나리오 데모 ===== */
+.flow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.flow button { flex: 1 1 110px; background: var(--panel); border: 2px solid var(--line); border-radius: 10px;
+               padding: 10px 8px; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; }
+.flow button small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+.flow button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+.flow button.attack.on { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+.panel { display: none; }
+.panel.on { display: block; }
+.no-js .panel { display: block; margin-bottom: 12px; }   /* 자바스크립트가 꺼져 있어도 내용은 보이게 */
+
+/* ===== 랩 구성도 ===== */
+.diagram { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.legend { margin-top: 10px; font-size: 14px; }
+
+/* ===== 주간 기록 ===== */
+.week-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 26px; margin-bottom: 16px; }
+.week-card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.week-card header span { color: var(--muted); font-size: 14px; }
+.week-card h4 { font-size: 15px; color: var(--accent-dark); margin: 14px 0 4px; }
+.week-card ul { padding-left: 20px; color: var(--muted); }
+
+footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+/* 좁은 화면에서는 위쪽 메뉴에 제목이 가려지지 않게 여백을 더 줌 */
+@media (max-width: 860px) { section { scroll-margin-top: 110px; } }
+.name-en { display: block; font-size: 22px; font-weight: 600; color: var(--muted); margin-top: 4px; }

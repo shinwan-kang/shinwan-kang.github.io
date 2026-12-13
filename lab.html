@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>랩 구성과 보안 설계 | 강신완</title>
+  <meta name="description" content="공격을 직접 해 보고, 탐지하고, 막는 보안 시스템을 만드는 강신완의 포트폴리오">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="index.html">강신완</a>
+    <span class="brand-sub">보안 담당자 포트폴리오</span>
+    <nav aria-label="페이지 목록"><ul><li><a class="page" href="index.html">홈</a></li><li><a class="page here" href="lab.html">랩 구성과 보안 설계</a><ul class="toc"><li><a href="#lab">랩 구성도</a></li><li><a href="#principles">보안 설계 원칙</a></li></ul></li><li><a class="page" href="weekly.html">주간 기록</a></li><li><a class="page" href="https://github.com/shinwan-kang/blue-team-quest">문제 해결 로그</a></li></ul></nav>
+  </aside>
+  <div class="content">
+  <main class="wrap">
+    <!-- 랩 구성도 -->
+    <section id="lab">
+      <h2><span class="num">01</span>실습 랩 구성도</h2>
+      <p class="sub">공격은 이 랩 안에서만 합니다. 취약하게 만든 서버는 인터넷에 열지 않습니다.</p>
+      <div class="diagram">
+<svg viewBox="0 0 760 500" role="img" aria-labelledby="dg-t dg-d">
+  <title id="dg-t">실습 랩 구성도</title>
+  <desc id="dg-d">내 PC 안에 외부와 분리된 랩 사설 네트워크가 있고, 그 안에서 공격자 VM이 공격 대상 VM을 공격한다. 관리용 NAT 통로는 PC 자신에게만 열려 있고, 공유 폴더는 꺼져 있다. 집 네트워크와 인터넷에서 랩으로 들어오는 길은 없다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a5b13"/></marker>
+  </defs>
+  <rect x="10" y="10" width="740" height="340" rx="14" fill="#f7faf6" stroke="#2e7d57" stroke-width="2"/>
+  <text x="30" y="40" font-size="17" font-weight="700" fill="#1f5c3f">내 PC (Windows 11)</text>
+  <text x="30" y="62" font-size="13" fill="#4a5b50">VirtualBox 7.2 + Vagrant 2.4.9 · Vagrantfile 하나로 생성</text>
+
+  <rect x="30" y="82" width="520" height="240" rx="12" fill="#e1efe5" stroke="#2e7d57" stroke-dasharray="6 4"/>
+  <text x="48" y="108" font-size="14" font-weight="700" fill="#1f5c3f">랩 사설 네트워크 (Host-only, 외부와 분리)</text>
+
+  <rect x="52" y="140" width="200" height="140" rx="10" fill="#fbefdc" stroke="#9a5b13"/>
+  <text x="152" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#9a5b13">공격자 VM</text>
+  <text x="152" y="202" text-anchor="middle" font-size="14" fill="#1c2b22">Kali Linux 2026.2</text>
+  <text x="152" y="226" text-anchor="middle" font-size="13" fill="#4a5b50">공격 도구</text>
+
+  <line x1="254" y1="210" x2="322" y2="210" stroke="#9a5b13" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="288" y="196" text-anchor="middle" font-size="12" fill="#9a5b13">공격</text>
+
+  <rect x="326" y="140" width="204" height="140" rx="10" fill="#ffffff" stroke="#2e7d57" stroke-width="2"/>
+  <text x="428" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#1f5c3f">공격 대상 VM</text>
+  <text x="428" y="202" text-anchor="middle" font-size="14" fill="#1c2b22">Ubuntu 24.04.5 LTS</text>
+  <text x="428" y="226" text-anchor="middle" font-size="13" fill="#4a5b50">Nginx 웹서버 · ufw 방화벽</text>
+  <text x="428" y="250" text-anchor="middle" font-size="12" fill="#4a5b50">80/tcp는 랩 대역에서만 허용</text>
+
+  <rect x="572" y="96" width="160" height="96" rx="10" fill="#ffffff" stroke="#d3ddd1"/>
+  <text x="652" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#1c2b22">관리 통로 (NAT)</text>
+  <text x="652" y="148" text-anchor="middle" font-size="12" fill="#4a5b50">업데이트, vagrant ssh</text>
+  <text x="652" y="170" text-anchor="middle" font-size="12" fill="#4a5b50">127.0.0.1에만 바인딩</text>
+
+  <rect x="572" y="210" width="160" height="96" rx="10" fill="#ffffff" stroke="#d3ddd1"/>
+  <text x="652" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#1c2b22">공유 폴더</text>
+  <text x="652" y="266" text-anchor="middle" font-size="18" font-weight="800" fill="#b03a2e">꺼짐</text>
+  <text x="652" y="290" text-anchor="middle" font-size="12" fill="#4a5b50">VM에서 PC 파일 접근 차단</text>
+
+  <rect x="30" y="400" width="520" height="80" rx="12" fill="#ffffff" stroke="#d3ddd1"/>
+  <text x="290" y="434" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2b22">PC 바깥: 집 네트워크, 인터넷</text>
+  <text x="290" y="458" text-anchor="middle" font-size="13" fill="#4a5b50">같은 공유기의 기기에서 접속 시도 → 차단 확인</text>
+  <line x1="290" y1="398" x2="290" y2="326" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="290" y="370" text-anchor="middle" font-size="26" font-weight="800" fill="#b03a2e">✕</text>
+  <text x="306" y="368" font-size="12" fill="#b03a2e">들어오는 길 없음</text>
+</svg>
+</div>
+      <p class="legend">VM 이름, 버전, 네트워크 구성은 코드 저장소의 <code>Vagrantfile</code>에 그대로 정의되어 있습니다. 내부 IP는 공개하지 않습니다.</p>
+    </section>
+
+    <!-- 실제로 적용한 보안 판단 -->
+    <section id="principles">
+      <h2><span class="num">02</span>보안 설계 원칙</h2>
+      <p class="sub">랩을 만들면서 실제로 적용하고 확인한 것들입니다.</p>
+      <div class="grid">
+        <div class="card"><span class="badge done">적용</span><h3>격리</h3>
+          <p>랩은 Host-only 사설 네트워크로만 연결합니다. Bridged 모드와 포트 포워딩을 쓰지 않고, 호스트가 외부에 리스닝 포트를 열지 않았는지 직접 점검했습니다.</p></div>
+        <div class="card"><span class="badge done">적용</span><h3>최소 허용</h3>
+          <p>ufw 기본 정책은 차단(deny)으로 두고, 관리용 SSH와 랩 대역의 HTTP만 허용합니다.</p></div>
+        <div class="card"><span class="badge done">적용</span><h3>피해 범위 제한</h3>
+          <p>VM과 호스트 사이 synced folder를 껐습니다. 공격 대상 VM이 침해되어도 호스트 파일에 접근하지 못합니다.</p></div>
+        <div class="card"><span class="badge done">적용</span><h3>비밀 정보 분리</h3>
+          <p>VM SSH 개인 키, .env, 원본 로그는 .gitignore로 저장소에서 제외했고, 커밋에는 GitHub noreply 이메일을 씁니다.</p></div>
+        <div class="card"><span class="badge done">적용</span><h3>재현성</h3>
+          <p>Box 버전까지 고정해 <code>vagrant up</code> 하나로 같은 랩을 다시 만듭니다. 사고가 나면 깨끗한 상태로 바로 복구할 수 있습니다.</p></div>
+        <div class="card"><span class="badge done">적용</span><h3>검증 우선</h3>
+          <p>AI의 답이나 설정이 맞다고 가정하지 않고, 명령 결과와 화면으로 직접 확인한 뒤 다음 단계로 넘어갑니다.</p></div>
+        <div class="card warn"><span class="badge weak">알고 남겨 둔 약점</span><h3>2주차 점검 대상</h3>
+          <p>Nginx가 Server 헤더로 버전과 OS를 노출하고, SSH가 모든 출발지(Anywhere)에서 허용되어 있습니다. 점검 전후를 비교하려고 일부러 남겨 두었습니다.</p></div>
+      </div>
+    </section>
+
+  </main>
+  <footer><div class="wrap"><p>© 2026 강신완 · <a href="https://github.com/shinwan-kang">github.com/shinwan-kang</a></p></div></footer>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

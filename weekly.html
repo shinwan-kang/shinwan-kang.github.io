@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주간 기록 | 강신완</title>
+  <meta name="description" content="공격을 직접 해 보고, 탐지하고, 막는 보안 시스템을 만드는 강신완의 포트폴리오">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="index.html">강신완</a>
+    <span class="brand-sub">보안 담당자 포트폴리오</span>
+    <nav aria-label="페이지 목록"><ul><li><a class="page" href="index.html">홈</a></li><li><a class="page" href="lab.html">랩 구성과 보안 설계</a></li><li><a class="page here" href="weekly.html">주간 기록</a><ul class="toc"><li><a href="#weekly">1주차</a></li></ul></li><li><a class="page" href="https://github.com/shinwan-kang/blue-team-quest">문제 해결 로그</a></li></ul></nav>
+  </aside>
+  <div class="content">
+  <main class="wrap">
+    <!-- 주간 기록 -->
+    <section id="weekly">
+      <h2><span class="num">01</span>주간 기록</h2>
+      <p class="sub">매주 한 일, 막힌 점, 배운 점을 남깁니다.</p>
+
+      <article class="week-card">
+        <header><h3>1주차 · 격리된 실습 랩 구축</h3><span>2026.12.07 ~ 12.13</span><span class="badge done">완료</span></header>
+        <h4>한 일</h4>
+        <ul>
+          <li>VirtualBox + Vagrant로 공격 대상(Ubuntu 24.04)과 공격자(Kali) VM을 Vagrantfile 하나로 정의 (IaC)</li>
+          <li>프로비저닝 스크립트로 Nginx와 ufw를 자동 설치하고, 호스트 리스닝 포트를 점검해 외부 노출이 없음을 확인</li>
+          <li><code>vagrant destroy</code> 후 <code>vagrant up</code> 한 번으로 랩을 재생성해 재현성 검증</li>
+          <li>GitHub Organization에 코드 저장소와 포트폴리오 저장소를 만들고 첫 커밋</li>
+        </ul>
+        <h4>막힌 점</h4>
+        <ul>
+          <li>Kali VM의 eth1에 IP가 할당되지 않음 → Kali는 NetworkManager로 네트워크를 관리해 Vagrant 자동 설정이 적용되지 않음을 확인, <code>auto_config: false</code> + nmcli 프로비저닝으로 해결</li>
+          <li>target VM 재부팅 후 boot timeout → 콘솔에서 rcu stall과 networkd 실패를 확인하고 강제 재시작으로 복구</li>
+        </ul>
+        <h4>배운 점</h4>
+        <ul>
+          <li>VM이 running이라는 것과 설계대로 동작한다는 것은 다르다. 결과는 항상 명령으로 확인한다.</li>
+          <li>AI가 알려 준 버전과 판단도 실제 출력과 공식 문서로 검증해야 한다.</li>
+        </ul>
+      </article>
+
+      <article class="week-card">
+        <header><h3>2주차 · 공격 대상 웹앱</h3><span>2026.12.14 ~ 12.20</span><span class="badge plan">진행 예정</span></header>
+        <p>웹앱의 언어와 구조를 정하고, 의도한 취약점과 남길 로그를 설계합니다.</p>
+      </article>
+    </section>
+
+  </main>
+  <footer><div class="wrap"><p>© 2026 강신완 · <a href="https://github.com/shinwan-kang">github.com/shinwan-kang</a></p></div></footer>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
